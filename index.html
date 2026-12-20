@@ -700,6 +700,52 @@
             stopSpeaking();
         };
     </script>
+<!-- NoUploadWeb：使用說明與常見問題（比照購物清單，寫在 HTML 裡，Google 也讀得到） -->
+<style>
+.nuw-help{max-width:720px;margin:40px auto 0;padding:24px 18px 0;border-top:1px solid rgba(128,128,128,.3);font-size:15px;line-height:1.75;text-align:left}
+.nuw-help h2{font-size:18px;margin:0 0 8px}
+.nuw-help h3{font-size:15px;margin:16px 0 2px}
+.nuw-help ol{padding-left:1.4em;margin:0 0 28px}
+.nuw-help li{margin-bottom:6px}
+.nuw-help p{margin:0 0 6px;opacity:.85}
+.nuw-code{font-size:12.5px;line-height:1.5;background:rgba(128,128,128,.12);border-radius:8px;padding:10px 12px;margin:6px 0 8px;white-space:pre-wrap;word-break:break-word;text-align:left}
+</style>
+<section class="nuw-help" aria-label="使用說明與常見問題">
+  <h2>英文閱讀測驗怎麼用</h2>
+  <p>用你自己準備的文章和題目做閱讀測驗。</p>
+  <ol><li>準備一個題庫檔（.json），格式看下面「題庫檔要怎麼寫」。</li><li>按「📁 選擇檔案」選這個檔，再按「開始測驗」。</li><li>讀文章時，「🔊 朗讀」會念出文章，「中」會顯示中文翻譯，點文章裡的單字可以開啟劍橋字典，「📋 複製」可以複製整篇文章。</li><li>點選答案後會顯示對錯和解析，按「下一題」繼續，做完會看到總分。</li></ol>
+  <h2>常見問題</h2>
+  <h3>題庫檔要怎麼寫？</h3>
+  <p>一個檔可以放好幾篇文章（readings）。每篇有 title 標題、text 英文文章、translation 中文翻譯，和 questions 題目；每題有 question 題目、options 選項、correctAnswer 正確答案（要和其中一個選項一字不差）、explanation 解析。範例：</p>
+  <pre class="nuw-code">{
+  "readings": [
+    {
+      "title": "A Rainy Day",
+      "text": "It rained all day. Tom stayed home and read a book.",
+      "translation": "下了一整天的雨，Tom 待在家看書。",
+      "questions": [
+        {
+          "question": "What did Tom do?",
+          "options": ["He went out.", "He read a book."],
+          "correctAnswer": "He read a book.",
+          "explanation": "第二句說 Tom 待在家看書。"
+        }
+      ]
+    }
+  ]
+}</pre>
+  <p>可以請 AI 照這個格式幫你出題，存成 .json 檔再選進來。</p>
+  <h3>題庫檔會上傳嗎？</h3>
+  <p>不會。檔案只在你的瀏覽器裡讀取。</p>
+  <h3>成績會保存嗎？</h3>
+  <p>不會，關掉頁面就重新開始。</p>
+  <h3>按朗讀沒有聲音？</h3>
+  <p>朗讀用的是手機或電腦內建的英文語音，沒有聲音時請確認音量，或到系統設定下載英文語音。</p>
+  <h3>沒有網路可以用嗎？</h3>
+  <p>要有網路才能打開這個網頁。</p>
+  <h3>要收費或註冊嗎？</h3>
+  <p>免費使用，也不用註冊帳號，用瀏覽器打開就能用。</p>
+</section>
 <!-- NoUploadWeb 共用頁尾：/shared/nuw.js 會在這裡畫出「你可能也會用」（讀不到時保留這行回首頁連結） -->
 <div id="nuw-footer"><p style="text-align:center;font-size:14px;margin:32px 0 16px"><a href="https://nouploadweb.com/">更多免費小工具：NoUploadWeb 首頁</a></p></div>
 <script src="/shared/nuw.js" defer></script>
