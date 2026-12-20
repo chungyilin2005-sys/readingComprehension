@@ -277,7 +277,6 @@
             <div class="button-group">
                 <button id="speakBtn" class="control-btn speak">🔊 朗讀</button>
                 <button id="translationToggle">中</button>
-                <button id="playAudioBtn" class="control-btn">🎵 音頻</button>
                 <button id="copyBtn">📋 複製</button>
             </div>
 
@@ -336,7 +335,6 @@
         const translationToggle = document.getElementById('translationToggle');
         const copyBtn = document.getElementById('copyBtn');
         const speakBtn = document.getElementById('speakBtn');
-        const playAudioBtn = document.getElementById('playAudioBtn');
 
         // Copy Function (Enhanced for Mobile)
         copyBtn.addEventListener('click', copyArticle);
@@ -414,7 +412,6 @@
         restartBtn.addEventListener('click', restart);
         translationToggle.addEventListener('click', toggleTranslation);
         speakBtn.addEventListener('click', speakText);
-        playAudioBtn.addEventListener('click', playAudio);
 
         // Quiz Logic
         function startQuiz() {
